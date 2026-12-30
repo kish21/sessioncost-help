@@ -155,10 +155,10 @@ h1#_top {
 :root:not([data-theme='light']) .ask-t { color: #f0b26a; }
 :root:not([data-theme='light']) .stop-t { color: #ff8a80; }
 
-/* Welcome: the two doors */
+/* Welcome: one door for each kind of reader */
 .doors {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(3, 1fr);
 	gap: 1rem;
 	margin-block: 1.25rem;
 }

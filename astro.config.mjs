@@ -68,6 +68,7 @@ export default defineConfig({
 						{ label: 'Token best practices', slug: 'use/best-practices' },
 						{ label: 'Stay safe', slug: 'use/stay-safe' },
 						{ label: 'Long chats and handover', slug: 'use/long-chats' },
+						{ label: 'Insights, weekly & totals', slug: 'use/insights-and-totals' },
 						{
 							label: 'Read your report',
 							items: [
@@ -85,12 +86,12 @@ export default defineConfig({
 					label: 'Under the hood',
 					items: [
 						{ label: 'How it works', slug: 'how/how-it-works' },
-						{ label: "The guard's decision flow", slug: 'how/guard-decisions' },
+						{ label: 'How the guard decides', slug: 'how/guard-decisions' },
 						{ label: 'What the guard checks', slug: 'guard/checks' },
 						{ label: 'Files and settings', slug: 'how/files-and-settings' },
 						{ label: 'Commands and options', slug: 'reference/commands' },
 						{ label: 'Exports (JSON, SARIF)', slug: 'reference/exports' },
-						{ label: 'Security model and how we test', slug: 'how/security' },
+						{ label: 'Security and privacy', slug: 'how/security' },
 						{ label: 'For security teams', slug: 'scenarios/security' },
 						{ label: 'How the money is counted', slug: 'reference/money' },
 					],

@@ -14,7 +14,7 @@ and **`/liveguard`** (the guard, on from install).
 
 | | **pip** | **pipx** | **uv** |
 |---|---|---|---|
-| **Install (pinned)** | `python -m pip install sessioncost==1.2.10` | `pipx install sessioncost==1.2.10` | `uv tool install sessioncost==1.2.10` |
+| **Install (pinned)** | `python -m pip install sessioncost==1.2.12` | `pipx install sessioncost==1.2.12` | `uv tool install sessioncost==1.2.12` |
 | **Add to your agents** | `python -m sessioncost setup` | `sessioncost setup` | `sessioncost setup` |
 | **Strict offline setup** | `python -m sessioncost setup --offline` | `sessioncost setup --offline` | `sessioncost setup --offline` |
 

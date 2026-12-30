@@ -8,9 +8,11 @@ The extension shows SessionCost in your editor's status bar, for example:
 
 `🛡 Guard on · fix the login · 84k tokens · $0.62`
 
-- **Status bar:** the guard, setup status indicator, context meter (turns amber at `>= 75%` of the context window), unread tip badge (`💡`), and the name, tokens and cost of this folder's newest chat (Claude Code, Codex, Copilot,
-  Antigravity or Cursor). Hover over it for the full chat name and details. It also turns amber when the guard stopped a
-  step, and switches to a new chat as soon as you start one.
+- **Status bar:** the guard, and the name, tokens and cost of this folder's newest chat, from any of the five agents. Hover
+  over it for details.
+- **Chat size:** when a chat grows long it says so, for example "chat size 273k, time for a handover". This is the limit
+  for a handover, not how much room your agent has left.
+- **Amber** means it needs you: a step was stopped, a chat is long, or SessionCost is not set up.
 - **Pop-up** when the guard stops or asks about a step, with **Show** for the guard report.
 - **Click it** for the menu: open the report, open the Insights dashboard, token tips on or off, fix token waste, undo the last fix, guard on or
   off, the guard report, the handover, prices, set up your agents, update, and uninstall.
@@ -43,7 +45,7 @@ once.
 
 ## Remove it
 
-Say **"remove SessionCost"** in a chat: your agent gives you one command to paste into a terminal (it cannot run it itself). It removes SessionCost and LiveGuard cleanly in one go — hooks, skills, `~/.sessioncost`, plugins, the editor extension, and any CLI package. Add `--backup` to keep a copy first, then restart your editor. Full guide: [Uninstall SessionCost](/sessioncost-help/start/uninstall/).
+Click **SessionCost** in the status bar → **Uninstall** (choose **Uninstall** for a clean delete, or **Uninstall with backup** to save a copy in your home folder first), then uninstall the **SessionCost** extension from the **Extensions** panel and restart your editor. Or say **"remove SessionCost"** in any chat for the terminal command. Full guide: [Uninstall SessionCost](/sessioncost-help/start/uninstall/).
 
 ## Settings
 
@@ -54,5 +56,5 @@ Say **"remove SessionCost"** in a chat: your agent gives you one command to past
 
 ## Privacy
 
-Everything runs on this computer. The extension runs SessionCost, which reads your agents' chat logs here and sends
-nothing anywhere. The only download is SessionCost itself, once per version.
+Everything runs on this computer. The extension runs SessionCost, which reads your agents' chat logs here and never sends
+them anywhere. [When it goes online](/sessioncost-help/how/security/#when-it-goes-online).

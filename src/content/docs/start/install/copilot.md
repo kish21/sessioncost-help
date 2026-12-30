@@ -27,7 +27,7 @@ Type `/sessioncost update` in a chat, then restart VS Code or Copilot CLI.
 
 ## Remove it
 
-Say **"remove SessionCost"** in a chat: your agent gives you one command to paste into a terminal (it cannot run it itself). The command lists what it takes out: the guard's hooks in every agent, the `/sessioncost` and `/liveguard` skills, and SessionCost's own folder with your reports. It asks before it changes anything and keeps a backup copy in your home folder.
+Say **"remove SessionCost"** in a chat: your agent gives you one command to paste into a terminal (it cannot run it itself). It removes SessionCost and LiveGuard cleanly in one go — hooks, skills, `~/.sessioncost`, plugins, editor extensions, and any CLI package — asking first (add `--backup` to keep a copy in your home folder). Full guide: [Uninstall SessionCost](/sessioncost-help/start/uninstall/).
 
 Then restart VS Code or Copilot CLI.
 

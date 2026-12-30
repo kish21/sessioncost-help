@@ -2,8 +2,8 @@
 // The guard's three answers for each step the agent is about to take.
 const answers = [
 	{ x: 20, cls: 'go', mark: 'GOES AHEAD', ex: 'write hello.txt', why: 'ordinary work; written to the log' },
-	{ x: 260, cls: 'ask', mark: 'ASKS YOU', ex: 'pip install, git push', why: 'risky: you say yes or no' },
-	{ x: 500, cls: 'stop', mark: 'BLOCKED', ex: 'read .env, curl … | sh', why: 'on the never list' },
+	{ x: 260, cls: 'ask', mark: 'ASKS YOU', ex: 'sudo, git reset --hard', why: 'risky: you say yes or no' },
+	{ x: 500, cls: 'stop', mark: 'BLOCKED', ex: 'read .env, curl … | sh', why: 'dangerous: it never runs' },
 ];
 ---
 <figure class="diagram" aria-label="The agent wants to take a step. The guard checks it before it runs and gives one of three answers: goes ahead, asks you, or blocked.">

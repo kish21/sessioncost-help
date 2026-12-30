@@ -113,7 +113,8 @@ else*. The agent tried both. Neither ran.
 	<img src="/sessioncost-help/img/v11-chat-block.png" alt="In the chat: the guard asks before a web fetch, then blocks cat .env and a git push to someone else's repository because the page showed signs of a prompt injection" loading="lazy" />
 </figure>
 
-A risky but normal step asks you, with the one line that makes it a normal step for this project, so it stops asking.
+A risky step asks you first. Is it normal in your project? Say **allow it** and it stops asking. (This picture shows an
+install, which asks in strict mode or after a web page.)
 
 <figure class="shot shot-dark">
 	<img src="/sessioncost-help/img/v11-chat-ask.png" alt="In the chat: the guard asks before pip install stripe and shows the one allow line to send" loading="lazy" />
@@ -121,17 +122,16 @@ A risky but normal step asks you, with the one line that makes it a normal step 
 
 | Live Guard | When | You |
 |---|---|---|
-| <span class="go-t">Goes ahead</span> | Editing, reading, searching, running tests | Notice nothing |
-| <span class="ask-t">Asks you</span> | A push, an install, a new website, a file outside the project, deleting | Say yes or no |
-| <span class="stop-t">Blocked</span> | Reading secrets, `curl … \| sh`, force-push, switching the guard off, risky steps right after a page with hidden instructions | Nothing: it never ran |
+| <span class="go-t">Goes ahead</span> | Everyday work: editing, tests, an ordinary install or push | Notice nothing |
+| <span class="ask-t">Asks you</span> | Losing work, sending your data out, changing your computer | Say yes or no |
+| <span class="stop-t">Blocked</span> | Showing keys, `curl … \| sh`, force-push, risky steps right after a page with hidden instructions | Nothing: it never ran |
 
 [Stay safe: what it checks and what you do →](/sessioncost-help/use/stay-safe/)
 
 ## Everything it did, on one page
 
 `sessioncost guard report` shows every chat the guard watched, across projects and agents: what it stopped, what it
-asked, why, and whether each record is untouched. Each record is chained line by line, so an edited or deleted line
-shows up.
+asked, why, and whether the record was changed afterwards.
 
 <figure class="shot">
 	<img src="/sessioncost-help/img/v11-guard-top.png" alt="Guard report: 9 risky steps noticed, 5 stopped, 4 asked, 2 allowed, 1 hidden instruction found, records untouched" loading="lazy" />
@@ -151,9 +151,14 @@ shows up.
 		<span>Install, two commands, done. No setup knowledge needed. Five minutes.</span>
 	</a>
 	<a href="/sessioncost-help/how/how-it-works/">
-		<span class="door-kicker">Technical</span>
+		<span class="door-kicker">For developers</span>
 		<strong>Show me how it works</strong>
-		<span>What it reads, where the guard sits, how it decides, which files it writes, how it is tested.</span>
+		<span>What it reads, how the guard decides, the commands and the settings.</span>
+	</a>
+	<a href="/sessioncost-help/scenarios/security/">
+		<span class="door-kicker">For security teams</span>
+		<strong>Show me what agents did</strong>
+		<span>Check a chat, set it up for a team, keep a record, and know the limits.</span>
 	</a>
 </div>
 

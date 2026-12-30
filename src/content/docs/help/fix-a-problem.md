@@ -27,12 +27,12 @@ powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/kis
 
 ## "git not found" when adding the plugin
 
-Use [the one-line install](/sessioncost-help/start/install/#install-in-one-line) instead. It needs neither Git nor Python.
+Use [the one-line install](/sessioncost-help/start/install/#quick-install-script-one-line) instead. It needs neither Git nor Python.
 
 ## Cursor shows no plugin after adding the repository
 
 Some Cursor versions import a repository without listing its plugins. Use
-[the one-line install](/sessioncost-help/start/install/#install-in-one-line).
+[the one-line install](/sessioncost-help/start/install/#quick-install-script-one-line).
 
 ## Update
 
@@ -48,9 +48,26 @@ Say no (or let it stay blocked) and carry on. If a step your project needs keeps
 after the guard's question (or send the `/liveguard allow …` line it ends with): that step stops asking in this
 project. See [Stay safe](/sessioncost-help/use/stay-safe/#it-asks-about-a-normal-step).
 
+## The guard stopped a step I want
+
+Say **allow it once**. Your agent tries the same step again.
+
+## I pasted a key into the chat
+
+Replace that key with a new one, also when the guard stopped the message. Put the new one in `.env`.
+
+## Codex says it skipped the hooks
+
+Codex wants your trust before it runs SessionCost. In the app: **Settings → Hooks → Trust**. In a terminal: type `/hooks`.
+
+## The status bar is yellow, or says something is missing
+
+Click it and follow what it says. **Reinstall** repairs a missing Python.
+
 ## `/sessioncost` shows up twice in the list
 
-That agent got SessionCost two ways, for example its plugin and the one-line install. Use one way per agent.
+That agent got SessionCost two ways, for example its plugin and the one-line install. Use one way per agent. Claude Code
+cleans this up by itself at the next chat start.
 
 ## Uninstall
 

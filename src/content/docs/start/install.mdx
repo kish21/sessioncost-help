@@ -22,24 +22,24 @@ Install a pinned release directly from PyPI — no `irm | iex`, no `curl | sh`, 
 
 ```sh
 # With pip (Python 3.10+)
-python -m pip install sessioncost==1.2.10
+python -m pip install sessioncost==1.2.12
 python -m sessioncost setup
 
 # With uv
-uv tool install sessioncost==1.2.10
+uv tool install sessioncost==1.2.12
 sessioncost setup
 ```
 
 **Zero-network / corporate environments:** pass `--offline` to `setup` (or set `SESSIONCOST_OFFLINE=1`) to guarantee **zero outbound network calls** at runtime:
 
 ```sh
-python -m pip install sessioncost==1.2.10
+python -m pip install sessioncost==1.2.12
 python -m sessioncost setup --offline
 ```
 
 ## Quick-install script (one line)
 
-Installs the pinned `1.2.10` release using `uv` or `python3` without `ExecutionPolicy Bypass`:
+Installs the pinned `1.2.12` release using `uv` or `python3` without `ExecutionPolicy Bypass`:
 
 1. Open a terminal. **Windows:** press the Windows key, type `powershell`, press Enter. **Mac:** Cmd + Space, type
    `terminal`, press Enter.
@@ -47,11 +47,11 @@ Installs the pinned `1.2.10` release using `uv` or `python3` without `ExecutionP
 
    **Windows**
    ```powershell
-   irm https://raw.githubusercontent.com/kish21/sessioncost/v1.2.10/install.ps1 | iex
+   irm https://raw.githubusercontent.com/kish21/sessioncost/v1.2.12/install.ps1 | iex
    ```
    **Mac / Linux**
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/kish21/sessioncost/v1.2.10/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/kish21/sessioncost/v1.2.12/install.sh | sh
    ```
 3. Wait about a minute. For each agent it finds (Claude Code, Codex, Cursor, Antigravity, GitHub Copilot in VS Code
    or its CLI) it prints `/sessioncost and /liveguard added` and `live guard ready`.

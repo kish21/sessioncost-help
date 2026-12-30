@@ -9,6 +9,9 @@ const groups = [
 			{ q: 'Cut the waste it found', a: 'fix it', where: 'say it in the same chat', href: 'use/save-tokens/#let-your-agent-fix-it' },
 			{ q: 'Did my fix work?', a: 'show my report', where: 'at the end of your next chat', href: 'use/save-tokens/#see-that-it-worked' },
 			{ q: 'The chat has grown long', a: 'continue from handover', where: 'in a new chat: the agent wrote the handover when the chat got long', href: 'use/long-chats/' },
+			{ q: 'Compare agents, projects, and trends', a: 'show my insights', where: 'say it in the chat (or type /sessioncost insights)', href: 'use/insights-and-totals/' },
+			{ q: 'How did this week compare to last week?', a: 'how was my week?', where: 'say it in the chat (or type /sessioncost week)', href: 'use/insights-and-totals/#weekly-summary' },
+			{ q: 'Monthly spend and team budgets', a: 'sessioncost totals', where: 'in a terminal (with CSV, HTML, and JSON export)', href: 'use/insights-and-totals/#totals-and-budgets' },
 			{ q: "Yesterday's chat, or another project's", a: 'sessioncost list', where: 'in a terminal', href: 'use/save-tokens/#an-older-chat-or-another-project' },
 		],
 	},
@@ -17,6 +20,7 @@ const groups = [
 		rows: [
 			{ q: 'Stop the agent before it does something risky', a: 'nothing', where: 'the guard is on from install', href: 'use/stay-safe/' },
 			{ q: 'The guard asks about a step that is normal here', a: 'allow it', where: 'say it as your next message', href: 'use/stay-safe/#it-asks-about-a-normal-step' },
+			{ q: 'Block secrets on git commit or force-push', a: 'turn on git guard', where: 'say it in the chat (or sessioncost guard git on)', href: 'use/stay-safe/#extra-layer-git-hooks-survive-agent-changes' },
 			{ q: 'What did the agent do, and what was stopped?', a: 'show my report', where: 'then open Trace & risk map', href: 'report/risk-map/' },
 			{ q: 'Turn the guard off', a: 'turn the guard off', where: 'as your whole message (or type /liveguard off)', href: 'use/stay-safe/#turn-it-off' },
 		],
@@ -25,7 +29,9 @@ const groups = [
 		name: 'Everything else',
 		rows: [
 			{ q: 'The numbers in a spreadsheet or a security tool', a: 'Export Excel, --json, --sarif', where: 'in the report, or a terminal', href: 'reference/exports/' },
+			{ q: 'Connect SessionCost to an MCP-capable agent', a: 'sessioncost mcp config', where: 'local stdio MCP server (zero dependencies)', href: 'how/files-and-settings/#mcp-server' },
 			{ q: 'A new version', a: 'update SessionCost', where: 'say it, then restart your agent', href: 'start/install/#stay-up-to-date' },
+			{ q: 'Remove SessionCost cleanly', a: 'remove SessionCost', where: 'say it in a chat, or run sessioncost uninstall', href: 'start/uninstall/' },
 			{ q: 'Something does not work', a: 'Fix a problem', where: 'the common ones and their fixes', href: 'help/fix-a-problem/', page: true },
 		],
 	},

@@ -6,7 +6,8 @@ audience: technical
 import HowItWorks from '../../../components/HowItWorks.astro';
 
 SessionCost has two parts. The **report** reads your agent's log after the fact. The **guard** sits in your agent's
-hooks and sees each step before it runs. Both are a local Python program: no AI model, no server, nothing sent.
+hooks and sees each step before it runs. Both are a local Python program: no AI model, no server, and your chats are never
+sent anywhere.
 
 <HowItWorks />
 
@@ -19,8 +20,7 @@ hooks and sees each step before it runs. Both are a local Python program: no AI 
 3. **Tokens** come from the log where the agent records them (Claude Code, Codex, Copilot CLI, Antigravity). Where it
    does not (Cursor, Copilot Chat in VS Code), they are estimated from the size of the text and the money is shown as
    a range. [How the money is counted](/sessioncost-help/reference/money/).
-4. **Detectors** look for known kinds of waste (Step 0 tools never used, a long chat carried past a break, a big
-   output kept in the chat, and others) and measure each one in tokens from this chat.
+4. **Known kinds of waste** are looked for, and each one is measured in tokens from this chat.
 5. **The report** is one HTML file in `~/.sessioncost/reports/`, opened in your browser. The agent replies with only
    its link, so the chat itself does not grow.
 
@@ -40,20 +40,19 @@ The guard is the same program, started by the agent's hooks:
 
 | When | What the guard does |
 |---|---|
-| A chat starts | Reads what the chat loads into the model: rules files, the agent's memory, skill descriptions, MCP tool descriptions. Signs of an injection stop risky steps for the whole chat. |
-| Before each step | Decides: goes ahead, asks you, or blocked. [The decision flow](/sessioncost-help/how/guard-decisions/). |
-| After each result | Looks for signs of a prompt injection and for key-shaped values; either raises the bar for the next steps. |
-| Your message | "Turn the guard off", "allow it" and their commands (`/liveguard off`, `/liveguard allow …`) are read from your own message, never from the agent. Plain words switch the guard only when they are the whole message. |
+| A chat starts | Looks for hidden instructions in what the chat loads, such as rules files and tool descriptions. |
+| Before each step | Decides: goes ahead, asks you, or stopped. [How the guard decides](/sessioncost-help/how/guard-decisions/). |
+| After each result | Looks for hidden instructions and keys, and is more careful with the next steps if it finds any. |
+| Your message | "Turn the guard off" and "allow it" count only when you say them, never when the agent does. |
 
-Every decision is written to a log, one file per chat, each line chained to the one before by a SHA-256 hash. The
-report's **Trace & risk map** and `sessioncost guard report` read it back.
+Every decision is written to a log. The report's **Trace & risk map** and `sessioncost guard report` show it.
 
-How much each agent's hooks show the guard differs: Cursor has no hook before a file edit, Codex cannot ask so an
-"ask" becomes a block plus a question in the chat. [By agent](/sessioncost-help/guard/checks/#by-agent).
+Each agent shows the guard a little less or more: [By agent](/sessioncost-help/guard/checks/#by-agent).
 
 ## What it never does
 
-- It calls **no AI model** and sends **nothing** anywhere. The report is a file; the guard's log is a file.
+- It calls **no AI model** and never sends your code or chats anywhere. The report and the guard's log are files on your
+  computer. [When it goes online](/sessioncost-help/how/security/#when-it-goes-online).
 - It does not change your project unless you said yes to a fix.
 - The agent cannot switch the guard off, change its settings or its allow rules: those steps are blocked.
 

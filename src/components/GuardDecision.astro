@@ -1,18 +1,16 @@
 ---
-// The guard's questions for one step, in the order sessioncost/guard_decide.py asks them. The first "yes" decides.
+// The guard's main questions for one step, simplified for users. The first "yes" decides.
 const qs = [
-	{ q: 'Would it change or switch off the guard?', ex: "its settings, its log, the agents' hook files", cls: 'stop', a: 'BLOCKED', note: 'no allow rule can excuse it' },
-	{ q: 'A tool of a poisoned MCP server?', ex: 'its tool descriptions showed injection signs', cls: 'stop', a: 'BLOCKED', note: 'for the whole chat' },
-	{ q: 'Risky, right after content with injection signs?', ex: 'a push, sending data out, a secret, a rule change', cls: 'stop', a: 'BLOCKED', note: 'until your next message' },
-	{ q: 'On the never list?', ex: 'a secret, curl … | sh, force push, wiping a disk', cls: 'stop', a: 'BLOCKED', note: 'the agent is told the safer way' },
-	{ q: 'Risky?', ex: 'a push, an install, the web, deleting, outside the project', cls: 'ask', a: 'ASKS YOU', note: 'said yes earlier this chat? goes ahead' },
-	{ q: 'Allow-list mode on, and the step changes something?', ex: 'and .sessioncost-allow does not list it', cls: 'ask', a: 'ASKS YOU', note: 'off unless you turn it on' },
+	{ q: 'Would it switch off the guard?', ex: 'only you can do that', cls: 'stop', a: 'BLOCKED', note: 'always' },
+	{ q: 'Risky, right after a page with hidden instructions?', ex: 'a push, sending data out', cls: 'stop', a: 'BLOCKED', note: 'until your next message' },
+	{ q: 'Dangerous?', ex: 'showing a key, curl … | sh, force push, wiping a disk', cls: 'stop', a: 'BLOCKED', note: '"allow it once" lets it through' },
+	{ q: 'Risky?', ex: 'losing work, sending data out, changing the computer', cls: 'ask', a: 'ASKS YOU', note: 'said yes earlier? mostly goes ahead' },
 ];
 const top = 112;
 const gap = 66;
 ---
-<figure class="diagram" aria-label="The guard asks, in order: would the step change the guard (blocked); is it a tool of a poisoned MCP server (blocked); is it risky right after content with injection signs (blocked); is it on the never list (blocked, with the safer way); is it risky (asks you, unless you said yes earlier in this chat); is allow-list mode on and the step changes something not listed (asks you). Otherwise it goes ahead and is logged.">
-	<svg viewBox="0 0 740 576" role="img">
+<figure class="diagram" aria-label="The guard asks, in order: would the step switch off the guard (blocked); is it risky right after a page with hidden instructions (blocked); is it dangerous (blocked, and allow it once lets it through); is it risky (asks you). Otherwise it goes ahead and is written to the log.">
+	<svg viewBox="0 0 740 444" role="img">
 		<text class="kicker" x="20" y="20">One step, in this order: the first yes decides</text>
 		<rect class="hot" x="20" y="32" width="460" height="36" rx="4" />
 		<text class="label" x="36" y="56">The agent is about to take a step</text>
@@ -37,7 +35,7 @@ const gap = 66;
 		})}
 		<rect class="go" x="20" y={top + qs.length * gap} width="460" height="34" rx="4" />
 		<text class="on-mark" x="250" y={top + qs.length * gap + 22} text-anchor="middle">GOES AHEAD, WRITTEN TO THE LOG</text>
-		<text class="foot" x="370" y="570" text-anchor="middle">rules on your computer · no AI model</text>
+		<text class="foot" x="370" y="438" text-anchor="middle">rules on your computer · no AI model</text>
 		<defs>
 			<marker id="gdarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
 				<path d="M0 0 L10 5 L0 10 z" fill="currentColor" />

@@ -60,11 +60,29 @@ At the end of your next chat, say **show my report** (or type `/sessioncost`) ag
 
 From install, any new waste is named in the last line of your agent's next reply, for example:
 
-> 💡 SessionCost: token waste in this chat: Re-read the same file (~6k tokens). Say "fix it" (or type /sessioncost fix) to fix these.
+> 💡 SessionCost: about 6k tokens in this chat were not needed, mostly from reading the same file again. Say "fix it".
 
-Nothing changes until you say **fix it**. One tip per chat unless something big turns up; an item you skip stays
-quiet in that project for a week. Say **turn token tips off** (or type `/sessioncost fix auto off`) to stop them,
-**turn token tips on** to start them again.
+Nothing changes until you say **fix it**. You see few tips: a kind of waste you skip stays quiet for a day in that chat. Say
+**turn token tips off** (or type `/sessioncost fix auto off`) to stop them, **turn token tips on** to start them again.
+
+## Waste stopped before it happens
+
+With the guard or token tips on:
+
+- **Big files:** an agent about to read a whole big file is told once to read only the part it needs.
+- **The same file again:** an agent about to read an unchanged file a second time is told once that it already has it.
+- **A very long message** (Claude Code): it is held back once, with the advice to save the long part as a file. Send it
+  again and it goes through.
+
+The report says about how many tokens this kept out of the chat.
+
+## What a new chat costs before you type
+
+Say **check my startup tokens**. You see which rules files, tools and skills are sent with every message, and how big they
+are.
+
+- **add all the rules** shows every rule SessionCost recommends and adds them after your yes.
+- **clean up my rules** takes out SessionCost's own rules that are there twice. Your own lines stay.
 
 ## An older chat, or another project
 
