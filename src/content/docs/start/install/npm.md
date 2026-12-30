@@ -1,10 +1,11 @@
 ---
 title: Install with Node (npm)
-description: One npx command gives every AI coding agent on your computer /sessioncost and /liveguard. Needs only Node.js.
+description: One npx command gives every AI coding agent on your computer /sessioncost and /liveguard. Needs Node.js, and Python or uv.
 audience: everyone
 ---
 
-Needs only [Node.js](https://nodejs.org) (the LTS version). No Python needed. It gives every agent on this computer
+Needs [Node.js](https://nodejs.org) (the LTS version), and [uv](https://docs.astral.sh/uv/) or
+[Python](https://www.python.org/downloads/) 3.10 or newer. It gives every agent on this computer
 **`/sessioncost`** (where your chat's tokens went) and **`/liveguard`** (the guard, on from install).
 
 ## Install
@@ -21,8 +22,8 @@ Needs only [Node.js](https://nodejs.org) (the LTS version). No Python needed. It
 4. Restart your agents.
 
 The first run installs SessionCost once into its own folder, `~/.sessioncost/npm/venv`, using
-[uv](https://docs.astral.sh/uv/) when you have it, otherwise your Python 3.10 or newer; with neither, it installs uv
-first. Your own Python is left as it is.
+[uv](https://docs.astral.sh/uv/) when you have it, otherwise your Python 3.10 or newer; with neither, it tells you
+what to install and stops. Your own Python is left as it is.
 
 ## Check it worked
 
